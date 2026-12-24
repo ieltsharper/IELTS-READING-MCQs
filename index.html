@@ -60,6 +60,7 @@ body.ih-split{padding:0 0 64px}
   .ih-pane{padding:16px}
 }
 </style>
+<script src="/portal/ih-mail.js"></script>
 </head>
 <body>
 <nav class="ih-topbar" aria-label="IELTS Harper">
@@ -230,14 +231,13 @@ function sendResults(name,studentClass,score,total,percent,details){
   status.className="email-sending";
   status.textContent="⏳ Sending your results...";
   const formData=new FormData();
-  formData.append("access_key","8657478a-0a29-474e-af86-8e7b33d4cf56");
   formData.append("subject","IELTS Reading MCQ Results – "+name);
   formData.append("Student Name",name);
   formData.append("Class",studentClass||"Not provided");
   formData.append("Score",score+"/"+total+" ("+percent+"%)");
   formData.append("Submitted At",new Date().toLocaleString());
   formData.append("Answer Details",details);
-  fetch("https://api.web3forms.com/submit",{method:"POST",body:formData})
+  ihMail({method:"POST",body:formData})
     .then(r=>r.json())
     .then(data=>{
       if(data.success){status.className="email-ok";status.textContent="✅ Your results have been sent successfully.";}
